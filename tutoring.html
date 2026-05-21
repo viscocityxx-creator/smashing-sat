@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Select Tutoring | Smashing SAT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Smashing SAT</a>
+    <span class="step-label">Step 3 of 5</span>
+  </header>
+
+  <main class="flow-page">
+    <section class="page-heading">
+      <p class="eyebrow">Tutoring focus</p>
+      <h1>Choose the SAT support you need.</h1>
+    </section>
+
+    <form id="tutoringForm" class="choice-grid">
+      <label class="choice-card">
+        <input type="radio" name="subject" value="SAT Math" required />
+        <span>SAT Math</span>
+        <small>Algebra, geometry, data analysis, word problems, and calculator strategy.</small>
+      </label>
+      <label class="choice-card">
+        <input type="radio" name="subject" value="SAT Reading" />
+        <span>SAT Reading</span>
+        <small>Passage comprehension, evidence questions, pacing, and answer elimination.</small>
+      </label>
+      <label class="choice-card">
+        <input type="radio" name="subject" value="SAT Writing" />
+        <span>SAT Writing</span>
+        <small>Grammar, punctuation, transitions, sentence structure, and editing practice.</small>
+      </label>
+      <label class="choice-card">
+        <input type="radio" name="subject" value="College SAT Prep" />
+        <span>College SAT Prep</span>
+        <small>Study plan, target score, full test prep, and college readiness support.</small>
+      </label>
+
+      <div class="action-row">
+        <a class="secondary-action" href="verify.html">Back</a>
+        <button class="primary-action" type="submit">Continue to scheduling</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

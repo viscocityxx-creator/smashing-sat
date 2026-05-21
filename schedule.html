@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule Session | Smashing SAT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Smashing SAT</a>
+    <span class="step-label">Step 4 of 5</span>
+  </header>
+
+  <main class="center-page">
+    <section class="wide-panel">
+      <p class="eyebrow">Scheduling</p>
+      <h1>Request a session time.</h1>
+      <p>You will receive the request by email, then you can confirm the exact meeting time with the student.</p>
+
+      <form id="scheduleForm" class="form-stack">
+        <div class="field-row">
+          <label>
+            Preferred day
+            <input name="day" required placeholder="Example: Saturday" />
+          </label>
+          <label>
+            Preferred time
+            <input name="time" required placeholder="Example: 6:00 PM" />
+          </label>
+        </div>
+        <label>
+          What does the student need help with?
+          <textarea name="message" rows="5" placeholder="Example: I need help with SAT math word problems."></textarea>
+        </label>
+        <div class="action-row">
+          <a class="secondary-action" href="tutoring.html">Back</a>
+          <button class="primary-action" type="submit">Continue to payment</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

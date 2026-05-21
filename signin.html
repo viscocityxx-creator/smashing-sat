@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | Smashing SAT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Smashing SAT</a>
+    <nav class="mini-nav" aria-label="Main navigation">
+      <a href="index.html#skills">Skills</a>
+      <a href="practice.html">Practice Bank</a>
+      <a href="test.html">Timed Test</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </header>
+
+  <main class="auth-page standalone-auth">
+    <section class="intro-panel">
+      <p class="eyebrow">Student portal</p>
+      <h1>Sign up before starting practice.</h1>
+      <p>Create a free account first. After verification, students can access the question bank, timed adaptive test, AI score analysis, and tutoring request flow.</p>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="signin-title">
+      <h2 id="signin-title">Choose how to continue</h2>
+      <div class="oauth-stack">
+        <button class="provider-button" type="button" data-provider="Google">
+          <span class="provider-mark google-mark">G</span>
+          Continue with Google
+        </button>
+        <button class="provider-button" type="button" data-provider="Apple">
+          <span class="provider-mark apple-mark">A</span>
+          Continue with Apple
+        </button>
+      </div>
+
+      <div class="divider"><span>or use email</span></div>
+
+      <form id="emailStartForm" class="form-stack">
+        <label>
+          Full name
+          <input name="name" autocomplete="name" required placeholder="Student name" />
+        </label>
+        <label>
+          Email address
+          <input name="email" type="email" autocomplete="email" required placeholder="student@example.com" />
+        </label>
+        <button class="primary-action" type="submit">Send one-time passcode</button>
+        <p id="authStatus" class="status-text" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

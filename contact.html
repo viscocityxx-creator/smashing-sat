@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Smashing SAT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Smashing SAT</a>
+    <nav class="mini-nav" aria-label="Main navigation">
+      <a href="practice.html">Practice Bank</a>
+      <a href="test.html">Timed Test</a>
+      <a href="premium.html">Premium</a>
+      <a href="contact.html">Contact Us</a>
+      <a class="nav-auth-button" href="signin.html">Sign up / Login</a>
+    </nav>
+  </header>
+
+  <main class="contact-page">
+    <section class="contact-intro">
+      <p class="eyebrow">Contact us</p>
+      <h1>Ask a question or request tutoring support.</h1>
+      <p>Send your name, email, and message. We will use your email to reply about SAT practice, premium tutoring, scheduling, or payment questions.</p>
+    </section>
+
+    <section class="contact-panel">
+      <form id="contactForm" class="form-stack">
+        <label>
+          Full name
+          <input name="name" autocomplete="name" required placeholder="Your name" />
+        </label>
+        <label>
+          Email address
+          <input name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="7" required placeholder="How can we help?"></textarea>
+        </label>
+        <button class="primary-action" type="submit">Send message</button>
+        <p id="contactStatus" class="status-text" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="contact.js"></script>
+</body>
+</html>

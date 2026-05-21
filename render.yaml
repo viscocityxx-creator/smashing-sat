@@ -1,0 +1,50 @@
+services:
+  - type: web
+    name: viscox-sat-tutor
+    runtime: python
+    plan: free
+    buildCommand: "python --version"
+    startCommand: "python server.py"
+    envVars:
+      - key: SITE_NAME
+        value: Smashing SAT
+      - key: SITE_URL
+        value: https://www.smashingsat.com
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: DATA_DIR
+        value: /opt/render/project/src/data
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+      - key: PAYPAL_CLIENT_ID
+        sync: false
+      - key: PAYPAL_CLIENT_SECRET
+        sync: false
+      - key: PAYPAL_ENV
+        value: sandbox
+      - key: PREMIUM_PRICE
+        value: "25.00"
+      - key: PREMIUM_CURRENCY
+        value: USD
+      - key: PAYSTACK_BUSINESS_ID
+        value: "1851061"
+      - key: PAYSTACK_PUBLIC_KEY
+        sync: false
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: PAYSTACK_CURRENCY
+        value: NGN
+      - key: PAYSTACK_AMOUNT
+        value: "25000"
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        value: viscocityxx@gmail.com

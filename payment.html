@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment | Smashing SAT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Smashing SAT</a>
+    <span class="step-label">Step 5 of 5</span>
+  </header>
+
+  <main class="center-page">
+    <section class="wide-panel">
+      <p class="eyebrow">Payment</p>
+      <h1>Choose payment currency.</h1>
+      <p>PayPal will be connected here after you provide your PayPal details.</p>
+
+      <form id="paymentForm" class="form-stack">
+        <div class="field-row">
+          <label>
+            Currency
+            <select name="currency" required>
+              <option value="">Choose currency</option>
+              <option>USD - US Dollar</option>
+              <option>EUR - Euro</option>
+              <option>GBP - British Pound</option>
+              <option>CAD - Canadian Dollar</option>
+              <option>NGN - Nigerian Naira</option>
+              <option>GHS - Ghanaian Cedi</option>
+              <option>INR - Indian Rupee</option>
+              <option>Other currency</option>
+            </select>
+          </label>
+          <label>
+            Payment method
+            <select name="paymentMethod" required>
+              <option>PayPal</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="payment-preview">
+          <strong>PayPal checkout placeholder</strong>
+          <span>Your live PayPal button will appear here.</span>
+        </div>
+
+        <div class="action-row">
+          <a class="secondary-action" href="schedule.html">Back</a>
+          <button class="primary-action" type="submit">Submit tutoring request</button>
+        </div>
+        <p id="paymentStatus" class="status-text" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

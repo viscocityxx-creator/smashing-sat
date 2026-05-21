@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timed Digital SAT Practice | Smashing SAT</title>
+  <link rel="stylesheet" href="test.css" />
+</head>
+<body>
+  <header class="test-topbar">
+    <a href="index.html" class="test-brand">Smashing SAT</a>
+    <div class="test-status">
+      <a class="test-contact-link" href="contact.html">Contact Us</a>
+      <span id="moduleLabel">Ready</span>
+      <strong id="timerLabel">--:--</strong>
+    </div>
+  </header>
+
+  <main class="test-shell">
+    <aside class="test-sidebar">
+      <h1>Timed Practice</h1>
+      <p>Choose a full adaptive SAT or a shorter timed module. Even a 10-question test gets scoring, AI analysis, a study plan, and AI tutor questions.</p>
+
+      <form id="testSetup" class="setup-form">
+        <label>
+          Test mode
+          <select id="testMode">
+            <option value="full">Full adaptive SAT</option>
+            <option value="single">Single timed module</option>
+          </select>
+        </label>
+        <label class="single-module-only">
+          Section
+          <select id="testSection">
+            <option value="english">Reading and Writing</option>
+            <option value="math">Math</option>
+          </select>
+        </label>
+        <label class="single-module-only">
+          Difficulty
+          <select id="testDifficulty">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <label class="single-module-only">
+          Number of questions
+          <select id="questionCount">
+            <option value="10">10 questions</option>
+            <option value="20">20 questions</option>
+            <option value="27">27 questions</option>
+            <option value="33">33 questions</option>
+          </select>
+        </label>
+        <button type="submit">Start timed module</button>
+      </form>
+
+      <div id="questionNav" class="question-nav" aria-label="Question navigation"></div>
+    </aside>
+
+    <section class="test-main">
+      <div id="startPanel" class="start-panel">
+        <p class="test-eyebrow">Digital SAT style</p>
+        <h2>Separate timed test interface</h2>
+        <p>This page is for full timed practice and shorter checkups. A 10-question module still receives the same score analysis and AI study guidance.</p>
+      </div>
+
+      <article id="questionPanel" class="question-panel hidden"></article>
+      <section id="scorePanel" class="score-panel hidden"></section>
+
+      <footer id="testActions" class="test-actions hidden">
+        <button id="prevQuestion" type="button">Back</button>
+        <button id="nextQuestion" type="button">Next</button>
+        <button id="submitTest" type="button">Submit module</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="fallback-bank.js"></script>
+  <script src="test.js"></script>
+</body>
+</html>

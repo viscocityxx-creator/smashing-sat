@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free SAT Practice Bank | Smashing SAT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Smashing SAT</a>
+    <nav class="mini-nav" aria-label="Main navigation">
+      <a href="test.html">Timed Test</a>
+      <a href="premium.html">Premium</a>
+      <a href="contact.html">Contact Us</a>
+      <span class="step-label">Free Practice Bank</span>
+    </nav>
+  </header>
+
+  <main class="flow-page">
+    <section class="page-heading">
+      <p class="eyebrow">Adaptive practice</p>
+      <h1>Free SAT-style question bank</h1>
+      <p class="helper-copy">Choose English or Math, pick a difficulty, answer questions, and get automatic scoring with feedback.</p>
+    </section>
+
+    <section class="practice-controls">
+      <label>
+        Section
+        <select id="practiceSection">
+          <option value="english">English</option>
+          <option value="math">Math</option>
+        </select>
+      </label>
+      <label>
+        Difficulty
+        <select id="practiceDifficulty">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </label>
+      <button id="loadPractice" class="primary-action" type="button">Load question</button>
+    </section>
+
+    <section id="practiceCard" class="practice-card"></section>
+  </main>
+
+  <script src="fallback-bank.js"></script>
+  <script src="practice.js"></script>
+</body>
+</html>

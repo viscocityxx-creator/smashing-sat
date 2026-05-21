@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Tutoring | Smashing SAT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Smashing SAT</a>
+    <nav class="mini-nav" aria-label="Main navigation">
+      <a href="practice.html">Practice Bank</a>
+      <a href="test.html">Timed Test</a>
+      <a href="contact.html">Contact Us</a>
+      <a class="nav-auth-button" href="signin.html">Sign up / Login</a>
+    </nav>
+  </header>
+
+  <main class="premium-page">
+    <section class="premium-hero">
+      <p class="eyebrow">Premium tutoring</p>
+      <h1>Get a real tutor to fix the exact mistakes your test revealed.</h1>
+      <p>Free practice helps you discover the problem. Premium tutoring helps you solve it with one-on-one support, targeted drills, and a weekly study plan.</p>
+      <div class="hero-actions">
+        <a class="primary-action" href="#paypalCheckout">Pay with PayPal or Card</a>
+        <a class="secondary-action" href="#paystackCheckout">Pay with Paystack</a>
+        <a class="secondary-action" href="#alternativePayment">Use another payment method</a>
+        <a class="secondary-action" href="signin.html">Create account</a>
+      </div>
+    </section>
+
+    <section class="premium-grid">
+      <article>
+        <h2>One-on-one tutoring</h2>
+        <p>Work directly with a tutor on SAT Math, Reading, Writing, or full college SAT prep.</p>
+      </article>
+      <article>
+        <h2>AI score review</h2>
+        <p>Use the score report to identify weak skills, careless mistakes, pacing issues, and typed-response problems.</p>
+      </article>
+      <article>
+        <h2>Targeted practice plan</h2>
+        <p>Get a plan based on the exact question types you missed instead of guessing what to study next.</p>
+      </article>
+    </section>
+
+    <section id="paypalCheckout" class="payment-note">
+      <h2>PayPal and card checkout</h2>
+      <p>Pay securely with PayPal or an eligible debit/credit card option. Premium unlocks after PayPal confirms the payment capture.</p>
+      <div id="paypalButtonContainer" class="paypal-button-container"></div>
+      <a class="text-link" href="https://paypal.me/Viscox">Fallback PayPal.me link</a>
+      <button id="demoPremiumUnlock" class="secondary-action" type="button">Demo: mark premium active on this browser</button>
+      <p id="premiumStatus" class="status-text" role="status"></p>
+    </section>
+
+    <section id="paystackCheckout" class="payment-note paystack-payment">
+      <h2>Paystack checkout</h2>
+      <p>Paystack can support card, bank transfer, USSD, and mobile money depending on the student’s location and your Paystack account settings.</p>
+      <form id="paystackForm" class="form-stack">
+        <label>
+          Email address
+          <input id="paystackEmail" name="email" type="email" required placeholder="student@example.com" />
+        </label>
+        <button class="primary-action" type="submit">Pay with Paystack</button>
+        <p id="paystackStatus" class="status-text" role="status"></p>
+      </form>
+    </section>
+
+    <section id="alternativePayment" class="payment-note alternative-payment">
+      <h2>Need another payment method?</h2>
+      <p>Students who cannot use PayPal can request a manual payment option. You can arrange another method such as card invoice, bank transfer, Cash App, Zelle, international transfer, or a local currency option.</p>
+      <form id="alternativePaymentForm" class="form-stack">
+        <label>
+          Full name
+          <input name="name" required placeholder="Student name" />
+        </label>
+        <label>
+          Email address
+          <input name="email" type="email" required placeholder="student@example.com" />
+        </label>
+        <label>
+          Preferred payment method or currency
+          <input name="paymentPreference" required placeholder="Example: card invoice, bank transfer, NGN, EUR" />
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="4" placeholder="Tell us what payment method works best for you."></textarea>
+        </label>
+        <button class="primary-action" type="submit">Request alternative payment</button>
+        <p id="alternativePaymentStatus" class="status-text" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="premium.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | Smashing SAT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Smashing SAT</a>
+    <span class="step-label">Admin</span>
+  </header>
+
+  <main class="flow-page">
+    <section class="page-heading">
+      <p class="eyebrow">Tutor dashboard</p>
+      <h1>Admin dashboard</h1>
+      <p class="helper-copy">Review tutoring requests, contact messages, and premium payment records.</p>
+    </section>
+
+    <form id="adminLoginForm" class="admin-login">
+      <label>
+        Admin password
+        <input id="adminPassword" type="password" required placeholder="Enter admin password" />
+      </label>
+      <button class="primary-action" type="submit">Unlock dashboard</button>
+      <p id="adminStatus" class="status-text" role="status"></p>
+    </form>
+
+    <section class="admin-toolbar">
+      <button class="secondary-action active" type="button" data-admin-view="requests">Tutoring requests</button>
+      <button class="secondary-action" type="button" data-admin-view="contacts">Contact messages</button>
+      <button class="secondary-action" type="button" data-admin-view="payments">Premium payments</button>
+      <button id="refreshRequests" class="secondary-action" type="button">Refresh</button>
+      <button id="clearRequests" class="danger-action" type="button">Clear demo requests</button>
+    </section>
+
+    <section id="requestList" class="request-list" aria-live="polite"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
