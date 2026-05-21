@@ -51,16 +51,13 @@ SITE_NAME=Smashing SAT
 SITE_URL=https://www.smashingsat.com
 OPENAI_API_KEY=your-openai-api-key
 OPENAI_MODEL=gpt-4.1-mini
-PAYPAL_CLIENT_ID=your-paypal-client-id
-PAYPAL_CLIENT_SECRET=your-paypal-client-secret
-PAYPAL_ENV=sandbox
-PREMIUM_PRICE=25.00
-PREMIUM_CURRENCY=USD
 PAYSTACK_BUSINESS_ID=1851061
 PAYSTACK_PUBLIC_KEY=your-paystack-public-key
 PAYSTACK_SECRET_KEY=your-paystack-secret-key
 PAYSTACK_CURRENCY=NGN
-PAYSTACK_AMOUNT=25000
+PAYSTACK_AMOUNT=4000000
+PREMIUM_USD_PRICE=25.00
+USD_TO_NGN_RATE=1600
 SMTP_HOST=your-smtp-host
 SMTP_PORT=587
 SMTP_USER=your-smtp-username
@@ -114,15 +111,9 @@ Students must sign up or log in before they can access `practice.html` or `test.
 - OpenAI API billing must be enabled on your OpenAI account for live AI score analysis.
 - Students can ask 3 free AI tutor questions after a score report before premium is required.
 - Full adaptive SAT access is limited to 3 free completed attempts per browser unless premium is active.
-- PayPal Checkout is wired with create-order and capture-order backend routes. The button is configured to allow eligible debit/credit card funding through PayPal. For production, set `PAYPAL_ENV=live` and use live PayPal REST app credentials.
 - Paystack Checkout is wired with initialize and verify backend routes. Your Paystack business ID is stored as `1851061`, but you still need your Paystack public and secret keys from the Paystack dashboard.
-- Students who cannot use PayPal can submit an alternative payment request from `premium.html`; those requests go through the contact endpoint.
-
-PayPal link:
-
-```text
-https://paypal.me/Viscox
-```
+- Premium is priced at `$25`. If `PAYSTACK_CURRENCY=NGN` and `USD_TO_NGN_RATE` is set, the backend charges `$25 x USD_TO_NGN_RATE` in kobo. `PAYSTACK_AMOUNT=4000000` is the fallback fixed amount, equal to NGN 40,000.
+- Students who cannot use Paystack can submit an alternative payment request from `premium.html`; those requests go through the contact endpoint.
 
 Owner email:
 

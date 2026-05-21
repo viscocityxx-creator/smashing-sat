@@ -1,6 +1,5 @@
 const demoPremiumUnlock = document.querySelector("#demoPremiumUnlock");
 const premiumStatus = document.querySelector("#premiumStatus");
-const paypalButtonContainer = document.querySelector("#paypalButtonContainer");
 const alternativePaymentForm = document.querySelector("#alternativePaymentForm");
 const alternativePaymentStatus = document.querySelector("#alternativePaymentStatus");
 const paystackForm = document.querySelector("#paystackForm");
@@ -28,79 +27,10 @@ async function apiRequest(path, options = {}) {
   return data;
 }
 
-function loadPayPalSdk(clientId, currency) {
-  return new Promise((resolve, reject) => {
-    if (window.paypal) {
-      resolve();
-      return;
-    }
-
-    const script = document.createElement("script");
-    script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(clientId)}&currency=${encodeURIComponent(currency)}&intent=capture&enable-funding=card`;
-    script.onload = resolve;
-    script.onerror = () => reject(new Error("PayPal SDK could not load."));
-    document.head.appendChild(script);
-  });
-}
-
-async function setupPayPalCheckout() {
-  if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
-    premiumStatus.textContent = "Open this page through the backend server to use PayPal Checkout. The PayPal.me fallback can still be used.";
-    return;
-  }
-
-  try {
-    const config = await apiRequest("/api/paypal/config");
-    if (!config.configured) {
-      premiumStatus.textContent = "PayPal Checkout is not configured yet. Add PAYPAL_CLIENT_ID and PAYPAL_CLIENT_SECRET on the server.";
-      return;
-    }
-
-    premiumStatus.textContent = `Premium price: ${config.currency} ${config.price}`;
-    await loadPayPalSdk(config.clientId, config.currency);
-
-    window.paypal.Buttons({
-      style: {
-        layout: "vertical",
-        color: "gold",
-        shape: "rect",
-        label: "checkout",
-      },
-      async createOrder() {
-        const user = signupState();
-        const result = await apiRequest("/api/paypal/create-order", {
-          method: "POST",
-          body: JSON.stringify({ studentEmail: user.email || "" }),
-        });
-        return result.orderId;
-      },
-      async onApprove(data) {
-        premiumStatus.textContent = "Confirming payment...";
-        const result = await apiRequest("/api/paypal/capture-order", {
-          method: "POST",
-          body: JSON.stringify({ orderId: data.orderID }),
-        });
-
-        if (result.premium) {
-          localStorage.setItem("satTutorPremium", "true");
-          premiumStatus.textContent = "Payment confirmed. Premium is active on this browser.";
-        }
-      },
-      onError(error) {
-        premiumStatus.textContent = error.message || "PayPal checkout failed.";
-      },
-    }).render(paypalButtonContainer);
-  } catch (error) {
-    premiumStatus.textContent = error.message;
-  }
-}
-
 demoPremiumUnlock.addEventListener("click", () => {
   localStorage.setItem("satTutorPremium", "true");
   premiumStatus.textContent = "Premium demo access is active on this browser.";
 });
-
-setupPayPalCheckout();
 
 function prefillPaystackEmail() {
   const user = signupState();
@@ -125,6 +55,7 @@ paystackForm.addEventListener("submit", async (event) => {
       return;
     }
 
+    paystackStatus.textContent = `Opening Paystack checkout for ${config.currency} ${config.displayAmount}.`;
     const result = await apiRequest("/api/paystack/initialize", {
       method: "POST",
       body: JSON.stringify({ email: paystackEmail.value }),

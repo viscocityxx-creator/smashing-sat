@@ -38,13 +38,36 @@ PAYSTACK_BUSINESS_ID = os.environ.get("PAYSTACK_BUSINESS_ID", "1851061")
 PAYSTACK_PUBLIC_KEY = os.environ.get("PAYSTACK_PUBLIC_KEY", "")
 PAYSTACK_SECRET_KEY = os.environ.get("PAYSTACK_SECRET_KEY", "")
 PAYSTACK_CURRENCY = os.environ.get("PAYSTACK_CURRENCY", "NGN")
-PAYSTACK_AMOUNT = os.environ.get("PAYSTACK_AMOUNT", "25000")
+PAYSTACK_AMOUNT = os.environ.get("PAYSTACK_AMOUNT", "4000000")
+PREMIUM_USD_PRICE = os.environ.get("PREMIUM_USD_PRICE", "25.00")
+USD_TO_NGN_RATE = os.environ.get("USD_TO_NGN_RATE", "")
+
+
+def configured(value):
+    return bool(value and value.strip() and value.strip().lower() not in {"not_configured", "none", "null", "todo"})
 
 
 def paypal_base_url():
     if PAYPAL_ENV == "live":
         return "https://api-m.paypal.com"
     return "https://api-m.sandbox.paypal.com"
+
+
+def paystack_amount_subunit():
+    if PAYSTACK_CURRENCY.upper() == "NGN" and configured(USD_TO_NGN_RATE):
+        naira_amount = float(PREMIUM_USD_PRICE) * float(USD_TO_NGN_RATE)
+        return int(round(naira_amount * 100))
+    return int(PAYSTACK_AMOUNT)
+
+
+def paystack_display_amount():
+    return f"{paystack_amount_subunit() / 100:,.2f}"
+
+
+def paystack_pricing_source():
+    if PAYSTACK_CURRENCY.upper() == "NGN" and configured(USD_TO_NGN_RATE):
+        return "usd_to_ngn_rate"
+    return "fixed_paystack_amount"
 
 
 def connect_db():
@@ -172,7 +195,7 @@ def public_payment(row):
 
 
 def email_configured():
-    return bool(SMTP_HOST and SMTP_USER and SMTP_PASSWORD)
+    return configured(SMTP_HOST) and configured(SMTP_USER) and configured(SMTP_PASSWORD)
 
 
 def send_email(to_email, subject, body):
@@ -259,7 +282,7 @@ def openai_analysis(results):
 
 
 def paypal_request(path, method="GET", payload=None, access_token=None):
-    if not PAYPAL_CLIENT_ID or not PAYPAL_CLIENT_SECRET:
+    if not configured(PAYPAL_CLIENT_ID) or not configured(PAYPAL_CLIENT_SECRET):
         raise RuntimeError("PayPal credentials are not configured on the server.")
 
     data = None
@@ -290,7 +313,7 @@ def paypal_request(path, method="GET", payload=None, access_token=None):
 
 
 def paypal_access_token():
-    if not PAYPAL_CLIENT_ID or not PAYPAL_CLIENT_SECRET:
+    if not configured(PAYPAL_CLIENT_ID) or not configured(PAYPAL_CLIENT_SECRET):
         raise RuntimeError("PayPal credentials are not configured on the server.")
 
     credentials = f"{PAYPAL_CLIENT_ID}:{PAYPAL_CLIENT_SECRET}".encode("utf-8")
@@ -316,7 +339,7 @@ def paypal_access_token():
 
 
 def paystack_request(path, method="GET", payload=None):
-    if not PAYSTACK_SECRET_KEY:
+    if not configured(PAYSTACK_SECRET_KEY):
         raise RuntimeError("Paystack secret key is not configured on the server.")
 
     data = None
@@ -669,9 +692,10 @@ class AppHandler(SimpleHTTPRequestHandler):
                     return
 
                 reference = f"sat-premium-{uuid.uuid4().hex[:18]}"
+                amount = paystack_amount_subunit()
                 payload = {
                     "email": email,
-                    "amount": int(PAYSTACK_AMOUNT),
+                    "amount": amount,
                     "currency": PAYSTACK_CURRENCY,
                     "reference": reference,
                     "channels": ["card", "bank", "bank_transfer", "ussd", "mobile_money"],
@@ -698,7 +722,7 @@ class AppHandler(SimpleHTTPRequestHandler):
                         (
                             reference,
                             email,
-                            str(PAYSTACK_AMOUNT),
+                            str(amount),
                             PAYSTACK_CURRENCY,
                             "PAYSTACK_INITIALIZED",
                             time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -766,12 +790,13 @@ class AppHandler(SimpleHTTPRequestHandler):
                     "currency": PREMIUM_CURRENCY,
                     "price": PREMIUM_PRICE,
                     "environment": PAYPAL_ENV,
-                    "configured": bool(PAYPAL_CLIENT_ID and PAYPAL_CLIENT_SECRET),
+                    "configured": configured(PAYPAL_CLIENT_ID) and configured(PAYPAL_CLIENT_SECRET),
                 },
             )
             return
 
         if self.path == "/api/paystack/config":
+            amount = paystack_amount_subunit()
             json_response(
                 self,
                 200,
@@ -780,8 +805,12 @@ class AppHandler(SimpleHTTPRequestHandler):
                     "businessId": PAYSTACK_BUSINESS_ID,
                     "publicKey": PAYSTACK_PUBLIC_KEY,
                     "currency": PAYSTACK_CURRENCY,
-                    "amount": PAYSTACK_AMOUNT,
-                    "configured": bool(PAYSTACK_PUBLIC_KEY and PAYSTACK_SECRET_KEY),
+                    "amount": amount,
+                    "displayAmount": paystack_display_amount(),
+                    "premiumUsdPrice": PREMIUM_USD_PRICE,
+                    "usdToNgnRate": USD_TO_NGN_RATE,
+                    "pricingSource": paystack_pricing_source(),
+                    "configured": configured(PAYSTACK_PUBLIC_KEY) and configured(PAYSTACK_SECRET_KEY),
                 },
             )
             return
